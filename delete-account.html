@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Your Account - OremsNG</title>
+    <meta name="description" content="Request deletion of your Orems account and personal data, and see what data is deleted and what is kept." />
+
+    <!-- icofont-css-link -->
+    <link rel="stylesheet" href="css/icofont.min.css" />
+    <!-- Owl-Carosal-Style-link -->
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <!-- Bootstrap-Style-link -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <!-- Aos-Style-link -->
+    <link rel="stylesheet" href="css/aos.css" />
+    <!-- Coustome-Style-link -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Responsive-Style-link -->
+    <link rel="stylesheet" href="css/responsive.css" />
+    <!-- Favicon -->
+    <link
+      rel="shortcut icon"
+      href="images/orems_title.png"
+      type="image/x-icon"
+    />
+
+    <style>
+      /* Color Override - Change all colors to #0A54ED theme */
+      :root {
+        --light-purple: #e8f2ff !important;
+        --purple: #0a54ed !important;
+        --bg-purple: #0a54ed !important;
+        --dark-purple: #083bb8 !important;
+        --body-text-purple: #3e3f66 !important;
+        --text-white: #ffffff !important;
+        --bg-white: #ffffff !important;
+        --slider-dots-color: #d4d2dd !important;
+        --light-bg: #e8f2ff !important;
+      }
+
+      /* Override purple colors with #0A54ED */
+      .btn.puprple_btn,
+      .btn.purple_btn,
+      .dark_btn {
+        background: #0a54ed !important;
+        border-color: #0a54ed !important;
+      }
+
+      .btn.puprple_btn:hover,
+      .btn.purple_btn:hover,
+      .dark_btn:hover {
+        background: #083bb8 !important;
+        border-color: #083bb8 !important;
+      }
+
+      /* Footer logo - make it white */
+      .top_footer .logo img {
+        filter: brightness(0) invert(1) !important;
+      }
+
+      /* Footer background */
+      .top_footer {
+        background: linear-gradient(135deg, #083bb8, #0a54ed) !important;
+      }
+
+      .privacy-content {
+        padding: 60px 0;
+        background: #fff;
+      }
+
+      .privacy-section {
+        margin-bottom: 40px;
+        padding: 30px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .privacy-section:hover {
+        transform: translateY(-5px);
+      }
+
+      .privacy-section h3 {
+        color: #0a54ed;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #0a54ed;
+        padding-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .privacy-section h3 i {
+        font-size: 28px;
+        color: #0a54ed;
+      }
+
+      .privacy-section p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+
+      .privacy-section ol,
+      .privacy-section ul {
+        color: #666;
+        line-height: 1.8;
+        margin-left: 20px;
+      }
+
+      .privacy-section li {
+        margin-bottom: 8px;
+      }
+
+      .intro-text {
+        background: linear-gradient(135deg, #0a54ed 0%, #4a7cff 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .intro-text h2 {
+        color: white;
+        margin-bottom: 20px;
+      }
+
+      .last-updated {
+        background: #e17055;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 25px;
+        display: inline-block;
+        margin-bottom: 30px;
+        font-weight: 600;
+      }
+
+      .highlight-box {
+        background: #0a54ed;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .security-box {
+        background: #083bb8;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .rights-box {
+        background: #4a7cff;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .contact-info {
+        background: #0a54ed;
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .contact-info h4 {
+        color: white;
+        margin-bottom: 15px;
+      }
+
+      .trust-badge {
+        background: #0a54ed;
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 30px 0;
+      }
+
+      .trust-badge h4 {
+        color: white;
+        margin-bottom: 10px;
+      }
+
+      .data-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .data-type-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #0a54ed;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .data-type-card h5 {
+        color: #0a54ed;
+        margin-bottom: 10px;
+      }
+
+      /* Delete account page */
+      .delete-form {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        margin: 25px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .delete-form label {
+        color: #3e3f66;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .delete-form .optional {
+        color: #888;
+        font-weight: 400;
+      }
+
+      .delete-form .form-control {
+        border-radius: 8px;
+        border: 1px solid #ccd6eb;
+        min-height: 46px;
+        font-size: 16px;
+      }
+
+      .delete-form .form-control:focus {
+        border-color: #0a54ed;
+        box-shadow: 0 0 0 3px rgba(10, 84, 237, 0.2);
+      }
+
+      .delete-form .form-check {
+        margin: 10px 0 20px;
+        padding-left: 1.75rem;
+      }
+
+      .delete-form .form-check-input {
+        width: 18px;
+        height: 18px;
+        margin-left: -1.75rem;
+        margin-top: 0.2rem;
+      }
+
+      .delete-form .form-check-label {
+        font-weight: 400;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .delete-btn {
+        background: #d63031;
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        min-height: 46px;
+        transition: background-color 0.2s ease;
+      }
+
+      .delete-btn:hover,
+      .delete-btn:focus-visible {
+        background: #b02324;
+        color: #fff;
+      }
+
+      .delete-btn:focus-visible {
+        outline: 3px solid rgba(214, 48, 49, 0.35);
+        outline-offset: 2px;
+      }
+
+      .delete-form .form-error {
+        color: #b02324;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .form-status {
+        margin-top: 20px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        background: #e8f2ff;
+        color: #3e3f66;
+        line-height: 1.7;
+      }
+
+      .alt-method {
+        margin-top: 10px;
+      }
+
+      .data-type-card.kept {
+        border-left-color: #e17055;
+      }
+
+      .data-type-card.kept h5 {
+        color: #c0573e;
+      }
+
+      .privacy-section ol li {
+        margin-bottom: 12px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .privacy-section,
+        .privacy-section:hover {
+          transition: none;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Page-wrapper-Start -->
+    <div class="page_wrapper">
+      <!-- Preloader -->
+      <div id="preloader">
+        <div id="loader"></div>
+      </div>
+
+      <!-- Header Start -->
+      <header>
+        <!-- container start -->
+        <div class="container">
+          <!-- navigation bar -->
+          <nav class="navbar navbar-expand-lg">
+            <a class="navbar-brand" href="index.html">
+              <img src="images/orems_new.png" alt="image" />
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-toggle="collapse"
+              data-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon">
+                <div class="toggle-wrap">
+                  <span class="toggle-bar"></span>
+                </div>
+              </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html#about">About Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html#how_it_work"
+                    >How it works</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html#features">Features</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html#download">Download</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link dark_btn" href="index.html#contact_us"
+                    >GET STARTED</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- navigation end -->
+        </div>
+        <!-- container end -->
+      </header>
+
+      <!-- BredCrumb-Section -->
+      <div class="bred_crumb">
+        <div class="container">
+          <!-- shape animation  -->
+          <span class="banner_shape1">
+            <img src="images/banner-shape1.png" alt="image" />
+          </span>
+          <span class="banner_shape2">
+            <img src="images/banner-shape2.png" alt="image" />
+          </span>
+          <span class="banner_shape3">
+            <img src="images/banner-shape3.png" alt="image" />
+          </span>
+
+          <div class="bred_text">
+            <h1>Delete Your Account</h1>
+            <p>
+              Request permanent deletion of your Orems account and the
+              personal data linked to it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete Account Content Section Start -->
+      <section class="privacy-content">
+        <div class="container">
+          <!-- Introduction -->
+          <div class="intro-text" data-aos="fade-up" data-aos-duration="1500">
+            <div class="last-updated">Last Updated: December 2026</div>
+            <h2>Delete Your Orems Account</h2>
+            <p>
+              This page explains how to delete your account in the
+              <strong>Orems</strong> app, developed by
+              <strong>Orems Limited</strong>. It also covers which data we
+              delete and which records we must keep by law.
+            </p>
+          </div>
+
+          <!-- Section 1: Before you delete -->
+          <div
+            class="privacy-section"
+            data-aos="fade-up"
+            data-aos-duration="1500"
+          >
+            <h3><i class="icofont-info-circle"></i> 1. Before You Delete</h3>
+            <p>
+              Deleting your account is permanent and cannot be undone. Before
+              you send a request, please:
+            </p>
+            <ul>
+              <li>Withdraw any balance left in your Orems wallet</li>
+              <li>
+                Complete or cancel any open escrow transactions, and resolve
+                any disputes
+              </li>
+              <li>Save any transaction receipts you want to keep</li>
+            </ul>
+            <div class="highlight-box">
+              <strong>Open transactions:</strong> If you still have money in
+              escrow or an open dispute, we will contact you to settle it
+              before deleting your account. This protects you and the people
+              you trade with.
+            </div>
+          </div>
+
+          <!-- Section 2: Request form -->
+          <div
+            class="privacy-section"
+            id="request"
+            data-aos="fade-up"
+            data-aos-duration="1500"
+          >
+            <h3><i class="icofont-ui-delete"></i> 2. Request Account Deletion</h3>
+            <p>
+              Fill in the details registered to your Orems account. When you
+              submit, your email app opens with your request ready to send to
+              <a href="mailto:contactservice@orems.com.ng"
+                >contactservice@orems.com.ng</a
+              >. Send it from the email address registered to your account
+              so we can confirm it is you.
+            </p>
+
+            <form class="delete-form" id="deleteAccountForm" novalidate>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="fullName">Full name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="fullName"
+                    name="fullName"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="email">Registered email address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Registered phone number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reason"
+                  >Reason for leaving <span class="optional">(optional)</span></label
+                >
+                <textarea
+                  class="form-control"
+                  id="reason"
+                  name="reason"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="confirm"
+                  name="confirm"
+                  required
+                />
+                <label class="form-check-label" for="confirm">
+                  I understand that deleting my Orems account is permanent and
+                  that my profile, verification documents and saved payment
+                  details will be erased.
+                </label>
+              </div>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+              <button type="submit" class="btn delete-btn">
+                Request account deletion
+              </button>
+              <div class="form-status" id="formStatus" role="status" hidden>
+                <strong>Your email app should now be open.</strong> Press send
+                to submit your request. If nothing opened, email
+                <a href="mailto:contactservice@orems.com.ng"
+                  >contactservice@orems.com.ng</a
+                >
+                with the subject "Account Deletion Request" and include your
+                full name, registered email address and phone number.
+              </div>
+            </form>
+
+            <p class="alt-method">
+              <strong>Prefer to email us yourself?</strong> Send an email to
+              <a href="mailto:contactservice@orems.com.ng?subject=Account%20Deletion%20Request"
+                >contactservice@orems.com.ng</a
+              >
+              with the subject "Account Deletion Request". Include your full
+              name, registered email address and phone number. You can also
+              call us on <a href="tel:+2348033991264">+234 803 399 1264</a>.
+            </p>
+          </div>
+
+          <!-- Section 3: What happens next -->
+          <div
+            class="privacy-section"
+            data-aos="fade-up"
+            data-aos-duration="1500"
+          >
+            <h3><i class="icofont-clock-time"></i> 3. What Happens Next</h3>
+            <ol>
+              <li>
+                <strong>We verify it's you.</strong> We reply to your
+                registered email address, and may call your registered phone
+                number, to confirm the request came from the account owner.
+              </li>
+              <li>
+                <strong>We delete your account.</strong> Once your identity is
+                confirmed and no transactions are open, we delete your account
+                and personal data within 30 days.
+              </li>
+              <li>
+                <strong>We confirm by email.</strong> You receive an email
+                when the deletion is complete. After that you can no longer
+                sign in to the Orems app.
+              </li>
+            </ol>
+          </div>
+
+          <!-- Section 4: Data deleted and kept -->
+          <div
+            class="privacy-section"
+            data-aos="fade-up"
+            data-aos-duration="1500"
+          >
+            <h3><i class="icofont-database"></i> 4. What We Delete and What We Keep</h3>
+
+            <p><strong>Data we delete:</strong></p>
+            <div class="data-types">
+              <div class="data-type-card">
+                <h5><i class="icofont-user"></i> Profile</h5>
+                <p>
+                  Name, email address, phone number, address, business name and
+                  profile photo
+                </p>
+              </div>
+              <div class="data-type-card">
+                <h5><i class="icofont-id-card"></i> Verification</h5>
+                <p>Identity (KYC) documents and images you uploaded</p>
+              </div>
+              <div class="data-type-card">
+                <h5><i class="icofont-bank-alt"></i> Payment details</h5>
+                <p>Saved bank accounts and payment profiles</p>
+              </div>
+              <div class="data-type-card">
+                <h5><i class="icofont-chat"></i> Activity</h5>
+                <p>Chats, groups, contacts, notifications and referral code</p>
+              </div>
+              <div class="data-type-card">
+                <h5><i class="icofont-lock"></i> Security</h5>
+                <p>Password and transaction PIN</p>
+              </div>
+            </div>
+
+            <p><strong>Data we keep:</strong></p>
+            <div class="data-types">
+              <div class="data-type-card kept">
+                <h5><i class="icofont-law-document"></i> Transaction records</h5>
+                <p>
+                  Records of completed escrow transactions and payments, kept
+                  for up to 5 years after your account is closed, as Nigerian
+                  anti-money-laundering and financial regulations require.
+                </p>
+              </div>
+              <div class="data-type-card kept">
+                <h5><i class="icofont-law-scales"></i> Disputes and fraud</h5>
+                <p>
+                  Records of disputes or suspected fraud, kept until the matter
+                  is resolved and for as long as the law requires afterwards.
+                </p>
+              </div>
+            </div>
+
+            <div class="rights-box">
+              <strong>How kept records are handled:</strong> They are stored
+              securely, used only to meet legal obligations, and deleted when
+              the retention period ends. See our
+              <a href="privacy-policy.html#data-deletion" style="color: #fff; text-decoration: underline"
+                >Privacy Policy</a
+              >
+              for more detail.
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="contact-info" data-aos="fade-up" data-aos-duration="1500">
+            <h4>Need Help?</h4>
+            <p>
+              If you have questions about deleting your account or your data,
+              contact us:
+            </p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:contactservice@orems.com.ng" style="color: #fff"
+                >contactservice@orems.com.ng</a
+              >
+            </p>
+            <p>
+              <strong>Phone:</strong>
+              <a href="tel:+2348033991264" style="color: #fff">08033991264</a>
+            </p>
+            <p>
+              <strong>Address:</strong> No 4 Umudieke Street, Central Area,
+              Asaba, Nigeria
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Delete Account Content Section End -->
+
+      <!-- Footer-Section start -->
+      <footer>
+        <div class="top_footer">
+          <!-- animation line -->
+          <div class="anim_line dark_bg">
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+            <span><img src="images/anim_line.png" alt="anim_line" /></span>
+          </div>
+          <!-- container start -->
+          <div class="container">
+            <!-- row start -->
+            <div class="row">
+              <!-- footer link 1 -->
+              <div class="col-lg-4 col-md-6 col-12">
+                <div class="abt_side">
+                  <div class="logo">
+                    <img src="images/orems_new.png" alt="image" />
+                  </div>
+                  <ul>
+                    <li>
+                      <a href="mailto:contactservice@orems.com.ng"
+                        >contactservice@orems.com.ng</a
+                      >
+                    </li>
+                    <li><a href="tel:08033991264">08033991264</a></li>
+                  </ul>
+                  <ul class="social_media">
+                    <li>
+                      <a href="#"><i class="icofont-facebook"></i></a>
+                    </li>
+                    <li>
+                      <a href="#"><i class="icofont-twitter"></i></a>
+                    </li>
+                    <li>
+                      <a href="#"><i class="icofont-instagram"></i></a>
+                    </li>
+                    <li>
+                      <a href="#"><i class="icofont-pinterest"></i></a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- footer link 2 -->
+              <div class="col-lg-3 col-md-6 col-12">
+                <div class="links">
+                  <h3>Useful Links</h3>
+                  <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About us</a></li>
+                    <li><a href="index.html#contact_us">Contact us</a></li>
+                    <li><a href="index.html#how_it_work">How it works</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- footer link 3 -->
+              <div class="col-lg-3 col-md-6 col-12">
+                <div class="links">
+                  <h3>Help & Suport</h3>
+                  <ul>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="index.html#contact_us">Support</a></li>
+                    <li>
+                      <a href="terms-and-conditions.html">Terms & conditions</a>
+                    </li>
+                    <li><a href="privacy-policy.html">Privacy policy</a></li>
+                    <li><a href="delete-account.html" class="active">Delete account</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- footer link 4 -->
+              <div class="col-lg-2 col-md-6 col-12">
+                <div class="try_out">
+                  <h3>Let's Try Out</h3>
+                  <ul class="app_btn">
+                    <li>
+                      <a href="#">
+                        <img src="images/appstore_blue.png" alt="image" />
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <img src="images/googleplay_blue.png" alt="image" />
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- row end -->
+          </div>
+          <!-- container end -->
+        </div>
+
+        <!-- last footer -->
+        <div class="bottom_footer">
+          <!-- container start -->
+          <div class="container">
+            <!-- row start -->
+            <div class="row">
+              <div class="col-md-6">
+                <p>© Copyrights 2025. All rights reserved.</p>
+              </div>
+              <div class="col-md-6">
+                <p class="developer_text">
+                  Design & developed by <a href="#" target="blank">Orems</a>
+                </p>
+              </div>
+            </div>
+            <!-- row end -->
+          </div>
+          <!-- container end -->
+        </div>
+
+        <!-- go top button -->
+        <div class="go_top">
+          <span><img src="images/go_top.png" alt="image" /></span>
+        </div>
+      </footer>
+      <!-- Footer-Section end -->
+    </div>
+    <!-- Page-wrapper-End -->
+
+    <!-- Jquery-js-Link -->
+    <script src="js/jquery.js"></script>
+    <!-- owl-js-Link -->
+    <script src="js/owl.carousel.min.js"></script>
+    <!-- bootstrap-js-Link -->
+    <script src="js/bootstrap.min.js"></script>
+    <!-- aos-js-Link -->
+    <script src="js/aos.js"></script>
+    <!-- main-js-Link -->
+    <script src="js/main.js"></script>
+    <!-- Delete-account-request -->
+    <script>
+      (function () {
+        var form = document.getElementById("deleteAccountForm");
+        var errorBox = document.getElementById("formError");
+        var statusBox = document.getElementById("formStatus");
+        var supportEmail = "contactservice@orems.com.ng";
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          statusBox.hidden = true;
+
+          var fields = [
+            { el: form.fullName, msg: "Please enter your full name." },
+            { el: form.email, msg: "Please enter a valid registered email address." },
+            { el: form.phone, msg: "Please enter your registered phone number." },
+            { el: form.confirm, msg: "Please tick the box to confirm you understand deletion is permanent." }
+          ];
+
+          for (var i = 0; i < fields.length; i++) {
+            if (!fields[i].el.checkValidity()) {
+              errorBox.textContent = fields[i].msg;
+              errorBox.hidden = false;
+              fields[i].el.focus();
+              return;
+            }
+          }
+          errorBox.hidden = true;
+
+          var reason = form.reason.value.trim();
+          var body =
+            "Hello Orems Support,\n\n" +
+            "Please permanently delete my Orems account and the personal data linked to it.\n\n" +
+            "Full name: " + form.fullName.value.trim() + "\n" +
+            "Registered email: " + form.email.value.trim() + "\n" +
+            "Registered phone: " + form.phone.value.trim() + "\n" +
+            "Reason: " + (reason || "Not given") + "\n\n" +
+            "I understand that this cannot be undone.\n";
+
+          window.location.href =
+            "mailto:" + supportEmail +
+            "?subject=" + encodeURIComponent("Account Deletion Request") +
+            "&body=" + encodeURIComponent(body);
+
+          statusBox.hidden = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
