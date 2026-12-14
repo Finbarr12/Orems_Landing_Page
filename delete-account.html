@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Delete Your Account - OremsNG</title>
-    <meta name="description" content="Request deletion of your Orems account and personal data, and see what data is deleted and what is kept." />
+    <meta name="description" content="Delete your Orems account and personal data, and see what data is deleted and what is kept." />
 
     <!-- icofont-css-link -->
     <link rel="stylesheet" href="css/icofont.min.css" />
@@ -291,13 +291,50 @@
         margin-bottom: 15px;
       }
 
-      .form-status {
-        margin-top: 20px;
-        padding: 15px 20px;
-        border-radius: 10px;
-        background: #e8f2ff;
+      .delete-form .form-error p {
+        color: #b02324;
+        margin-bottom: 8px;
+      }
+
+      .delete-form .form-error ul {
+        color: #b02324;
+        font-weight: 400;
+        margin-bottom: 0;
+      }
+
+      .delete-form .form-error a {
+        color: #b02324;
+        text-decoration: underline;
+      }
+
+      .form-hint {
+        display: block;
+        margin-top: 8px;
+        color: #777;
+        font-size: 14px;
+      }
+
+      .delete-btn:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+
+      .form-success {
+        margin: 25px 0;
+        padding: 25px 30px;
+        border-radius: 12px;
+        background: #e6f7ef;
+        border-left: 4px solid #1e9e63;
+      }
+
+      .form-success h4 {
+        color: #167a4c;
+        margin-bottom: 10px;
+      }
+
+      .privacy-section .form-success p {
         color: #3e3f66;
-        line-height: 1.7;
+        margin-bottom: 0;
       }
 
       .alt-method {
@@ -408,8 +445,8 @@
           <div class="bred_text">
             <h1>Delete Your Account</h1>
             <p>
-              Request permanent deletion of your Orems account and the
-              personal data linked to it.
+              Permanently delete your Orems account and the personal data
+              linked to it.
             </p>
           </div>
         </div>
@@ -423,7 +460,7 @@
             <div class="last-updated">Last Updated: December 2026</div>
             <h2>Delete Your Orems Account</h2>
             <p>
-              This page explains how to delete your account in the
+              This page lets you delete your account in the
               <strong>Orems</strong> app, developed by
               <strong>Orems Limited</strong>. It also covers which data we
               delete and which records we must keep by law.
@@ -438,88 +475,62 @@
           >
             <h3><i class="icofont-info-circle"></i> 1. Before You Delete</h3>
             <p>
-              Deleting your account is permanent and cannot be undone. Before
-              you send a request, please:
+              Deleting your account is permanent and cannot be undone. We can
+              only delete your account once:
             </p>
             <ul>
-              <li>Withdraw any balance left in your Orems wallet</li>
+              <li>Your Orems wallet balance is ₦0, so withdraw any money left in it</li>
+              <li>Any withdrawal you requested has been processed</li>
               <li>
-                Complete or cancel any open escrow transactions, and resolve
-                any disputes
+                Every transaction you are part of is completed or declined
               </li>
-              <li>Save any transaction receipts you want to keep</li>
             </ul>
             <div class="highlight-box">
-              <strong>Open transactions:</strong> If you still have money in
-              escrow or an open dispute, we will contact you to settle it
-              before deleting your account. This protects you and the people
-              you trade with.
+              <strong>Why:</strong> This makes sure no one loses money and no
+              one you trade with is left mid-transaction. Save any receipts you
+              want to keep before you continue.
             </div>
           </div>
 
-          <!-- Section 2: Request form -->
+          <!-- Section 2: Delete form -->
           <div
             class="privacy-section"
             id="request"
             data-aos="fade-up"
             data-aos-duration="1500"
           >
-            <h3><i class="icofont-ui-delete"></i> 2. Request Account Deletion</h3>
+            <h3><i class="icofont-ui-delete"></i> 2. Delete Your Account</h3>
             <p>
-              Fill in the details registered to your Orems account. When you
-              submit, your email app opens with your request ready to send to
-              <a href="mailto:contactservice@orems.com.ng"
-                >contactservice@orems.com.ng</a
-              >. Send it from the email address registered to your account
-              so we can confirm it is you.
+              Enter the email address or phone number and the password you use
+              to sign in to the Orems app. This confirms the account is yours.
             </p>
 
             <form class="delete-form" id="deleteAccountForm" novalidate>
-              <div class="form-row">
-                <div class="form-group col-md-6">
-                  <label for="fullName">Full name</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="fullName"
-                    name="fullName"
-                    autocomplete="name"
-                    required
-                  />
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="email">Registered email address</label>
-                  <input
-                    type="email"
-                    class="form-control"
-                    id="email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                  />
-                </div>
-              </div>
               <div class="form-group">
-                <label for="phone">Registered phone number</label>
+                <label for="emailOrPhone">Email address or phone number</label>
                 <input
-                  type="tel"
+                  type="text"
                   class="form-control"
-                  id="phone"
-                  name="phone"
-                  autocomplete="tel"
+                  id="emailOrPhone"
+                  name="emailOrPhone"
+                  autocomplete="username"
                   required
                 />
               </div>
               <div class="form-group">
-                <label for="reason"
-                  >Reason for leaving <span class="optional">(optional)</span></label
-                >
-                <textarea
+                <label for="password">Password</label>
+                <input
+                  type="password"
                   class="form-control"
-                  id="reason"
-                  name="reason"
-                  rows="3"
-                ></textarea>
+                  id="password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <small class="form-hint">
+                  Forgotten your password? Reset it from the sign-in screen in
+                  the Orems app, then come back here.
+                </small>
               </div>
               <div class="form-check">
                 <input
@@ -531,112 +542,88 @@
                 />
                 <label class="form-check-label" for="confirm">
                   I understand that deleting my Orems account is permanent and
-                  that my profile, verification documents and saved payment
-                  details will be erased.
+                  cannot be undone.
                 </label>
               </div>
-              <p class="form-error" id="formError" role="alert" hidden></p>
-              <button type="submit" class="btn delete-btn">
-                Request account deletion
+              <div class="form-error" id="formError" role="alert" hidden></div>
+              <button type="submit" class="btn delete-btn" id="deleteBtn">
+                Delete my account
               </button>
-              <div class="form-status" id="formStatus" role="status" hidden>
-                <strong>Your email app should now be open.</strong> Press send
-                to submit your request. If nothing opened, email
-                <a href="mailto:contactservice@orems.com.ng"
-                  >contactservice@orems.com.ng</a
-                >
-                with the subject "Account Deletion Request" and include your
-                full name, registered email address and phone number.
-              </div>
             </form>
 
+            <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+              <h4><i class="icofont-check-circled"></i> Your account has been deleted</h4>
+              <p>
+                Your Orems account and personal data have been deleted. You can
+                no longer sign in to the Orems app with this account. Thank you
+                for using Orems.
+              </p>
+            </div>
+
             <p class="alt-method">
-              <strong>Prefer to email us yourself?</strong> Send an email to
+              <strong>Can't sign in?</strong> Email
               <a href="mailto:contactservice@orems.com.ng?subject=Account%20Deletion%20Request"
                 >contactservice@orems.com.ng</a
               >
-              with the subject "Account Deletion Request". Include your full
-              name, registered email address and phone number. You can also
-              call us on <a href="tel:+2348033991264">+234 803 399 1264</a>.
+              from the email address registered to your account, with the
+              subject "Account Deletion Request". Include your full name and
+              registered phone number. We will confirm it's you and delete your
+              account within 30 days. You can also call us on
+              <a href="tel:+2348033991264">+234 803 399 1264</a>.
             </p>
           </div>
 
-          <!-- Section 3: What happens next -->
+          <!-- Section 3: Data deleted and kept -->
           <div
             class="privacy-section"
             data-aos="fade-up"
             data-aos-duration="1500"
           >
-            <h3><i class="icofont-clock-time"></i> 3. What Happens Next</h3>
-            <ol>
-              <li>
-                <strong>We verify it's you.</strong> We reply to your
-                registered email address, and may call your registered phone
-                number, to confirm the request came from the account owner.
-              </li>
-              <li>
-                <strong>We delete your account.</strong> Once your identity is
-                confirmed and no transactions are open, we delete your account
-                and personal data within 30 days.
-              </li>
-              <li>
-                <strong>We confirm by email.</strong> You receive an email
-                when the deletion is complete. After that you can no longer
-                sign in to the Orems app.
-              </li>
-            </ol>
-          </div>
-
-          <!-- Section 4: Data deleted and kept -->
-          <div
-            class="privacy-section"
-            data-aos="fade-up"
-            data-aos-duration="1500"
-          >
-            <h3><i class="icofont-database"></i> 4. What We Delete and What We Keep</h3>
+            <h3><i class="icofont-database"></i> 3. What We Delete and What We Keep</h3>
 
             <p><strong>Data we delete:</strong></p>
             <div class="data-types">
               <div class="data-type-card">
-                <h5><i class="icofont-user"></i> Profile</h5>
+                <h5><i class="icofont-user"></i> Your account</h5>
                 <p>
-                  Name, email address, phone number, address, business name and
-                  profile photo
+                  Name, email address, phone number, address, business name,
+                  profile photo, password and transaction PIN
                 </p>
               </div>
               <div class="data-type-card">
                 <h5><i class="icofont-id-card"></i> Verification</h5>
-                <p>Identity (KYC) documents and images you uploaded</p>
+                <p>Identity (KYC) records and the documents and photos you uploaded</p>
               </div>
               <div class="data-type-card">
                 <h5><i class="icofont-bank-alt"></i> Payment details</h5>
-                <p>Saved bank accounts and payment profiles</p>
+                <p>Saved bank accounts</p>
               </div>
               <div class="data-type-card">
-                <h5><i class="icofont-chat"></i> Activity</h5>
-                <p>Chats, groups, contacts, notifications and referral code</p>
+                <h5><i class="icofont-chat"></i> Chats</h5>
+                <p>Transaction group chats and customer care chats</p>
               </div>
               <div class="data-type-card">
-                <h5><i class="icofont-lock"></i> Security</h5>
-                <p>Password and transaction PIN</p>
+                <h5><i class="icofont-users-alt-3"></i> Connections</h5>
+                <p>Notifications, and your place in other users' friends, blocked and referral lists</p>
               </div>
             </div>
 
             <p><strong>Data we keep:</strong></p>
             <div class="data-types">
               <div class="data-type-card kept">
-                <h5><i class="icofont-law-document"></i> Transaction records</h5>
+                <h5><i class="icofont-law-document"></i> Financial records</h5>
                 <p>
-                  Records of completed escrow transactions and payments, kept
-                  for up to 5 years after your account is closed, as Nigerian
+                  Completed and declined transactions (with your name removed),
+                  wallet history and withdrawal records. We keep these for up to
+                  5 years after your account is closed, as Nigerian
                   anti-money-laundering and financial regulations require.
                 </p>
               </div>
               <div class="data-type-card kept">
-                <h5><i class="icofont-law-scales"></i> Disputes and fraud</h5>
+                <h5><i class="icofont-law-scales"></i> Reports and fraud</h5>
                 <p>
-                  Records of disputes or suspected fraud, kept until the matter
-                  is resolved and for as long as the law requires afterwards.
+                  Reports of fraud or abuse, kept until the matter is resolved
+                  and for as long as the law requires afterwards.
                 </p>
               </div>
             </div>
@@ -823,48 +810,120 @@
     <!-- Delete-account-request -->
     <script>
       (function () {
+        var API_URL =
+          "https://oremscyberneticlimitedadminarena.org/api/v1/delete-account";
+        var SUPPORT_EMAIL = "contactservice@orems.com.ng";
+
         var form = document.getElementById("deleteAccountForm");
         var errorBox = document.getElementById("formError");
-        var statusBox = document.getElementById("formStatus");
-        var supportEmail = "contactservice@orems.com.ng";
+        var successBox = document.getElementById("formSuccess");
+        var button = document.getElementById("deleteBtn");
+        var buttonLabel = button.textContent;
+
+        function showError(message, items) {
+          errorBox.textContent = "";
+          var p = document.createElement("p");
+          p.textContent = message;
+          errorBox.appendChild(p);
+          if (items && items.length) {
+            var ul = document.createElement("ul");
+            items.forEach(function (text) {
+              var li = document.createElement("li");
+              li.textContent = text;
+              ul.appendChild(li);
+            });
+            errorBox.appendChild(ul);
+          }
+          errorBox.hidden = false;
+        }
+
+        function showUnavailable() {
+          errorBox.textContent = "";
+          var p = document.createElement("p");
+          p.appendChild(
+            document.createTextNode(
+              "We couldn't reach our servers just now. Please try again later, or email "
+            )
+          );
+          var a = document.createElement("a");
+          a.href =
+            "mailto:" + SUPPORT_EMAIL + "?subject=" +
+            encodeURIComponent("Account Deletion Request");
+          a.textContent = SUPPORT_EMAIL;
+          p.appendChild(a);
+          p.appendChild(
+            document.createTextNode(" and we will delete your account for you.")
+          );
+          errorBox.appendChild(p);
+          errorBox.hidden = false;
+        }
+
+        function setBusy(busy) {
+          button.disabled = busy;
+          button.textContent = busy ? "Deleting your account…" : buttonLabel;
+        }
 
         form.addEventListener("submit", function (event) {
           event.preventDefault();
-          statusBox.hidden = true;
+          errorBox.hidden = true;
 
           var fields = [
-            { el: form.fullName, msg: "Please enter your full name." },
-            { el: form.email, msg: "Please enter a valid registered email address." },
-            { el: form.phone, msg: "Please enter your registered phone number." },
+            { el: form.emailOrPhone, msg: "Please enter your email address or phone number." },
+            { el: form.password, msg: "Please enter your password." },
             { el: form.confirm, msg: "Please tick the box to confirm you understand deletion is permanent." }
           ];
-
           for (var i = 0; i < fields.length; i++) {
             if (!fields[i].el.checkValidity()) {
-              errorBox.textContent = fields[i].msg;
-              errorBox.hidden = false;
+              showError(fields[i].msg);
               fields[i].el.focus();
               return;
             }
           }
-          errorBox.hidden = true;
 
-          var reason = form.reason.value.trim();
-          var body =
-            "Hello Orems Support,\n\n" +
-            "Please permanently delete my Orems account and the personal data linked to it.\n\n" +
-            "Full name: " + form.fullName.value.trim() + "\n" +
-            "Registered email: " + form.email.value.trim() + "\n" +
-            "Registered phone: " + form.phone.value.trim() + "\n" +
-            "Reason: " + (reason || "Not given") + "\n\n" +
-            "I understand that this cannot be undone.\n";
+          setBusy(true);
 
-          window.location.href =
-            "mailto:" + supportEmail +
-            "?subject=" + encodeURIComponent("Account Deletion Request") +
-            "&body=" + encodeURIComponent(body);
-
-          statusBox.hidden = false;
+          fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              emailOrPhone: form.emailOrPhone.value.trim(),
+              password: form.password.value
+            })
+          })
+            .then(function (res) {
+              return res
+                .json()
+                .catch(function () { return {}; })
+                .then(function (data) { return { status: res.status, data: data }; });
+            })
+            .then(function (result) {
+              var data = result.data || {};
+              if (result.status === 200) {
+                form.reset();
+                form.hidden = true;
+                successBox.hidden = false;
+                successBox.focus();
+                return;
+              }
+              form.password.value = "";
+              if (result.status === 404 || result.status >= 500) {
+                showUnavailable();
+              } else if (result.status === 409 && data.transactions) {
+                showError(
+                  data.message,
+                  data.transactions.map(function (t) { return t.name + " (" + t.status + ")"; })
+                );
+              } else {
+                showError(data.message || "Something went wrong. Please try again.");
+              }
+              if (result.status === 401) form.password.focus();
+            })
+            .catch(function () {
+              showUnavailable();
+            })
+            .then(function () {
+              setBusy(false);
+            });
         });
       })();
     </script>
